@@ -1,0 +1,30 @@
+name: Mac build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+      - run: cmake --build build --config Release -j 4
+      - name: Sign (ad hoc) and package
+        run: |
+          OUT=build/ViciousLogic_artefacts/Release
+          mkdir dist
+          cp -R "$OUT/AU/Vicious Logic.component" "$OUT/VST3/Vicious Logic.vst3" dist/
+          codesign --force --deep -s - "dist/Vicious Logic.component"
+          codesign --force --deep -s - "dist/Vicious Logic.vst3"
+          cp install.command dist/
+          chmod +x dist/install.command
+          ditto -c -k dist ViciousLogic-mac.zip
+      - name: Validate AU
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R "dist/Vicious Logic.component" ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          sleep 5
+          auval -v aufx Vlgc Ad0k
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ViciousLogic-mac
+          path: ViciousLogic-mac.zip
