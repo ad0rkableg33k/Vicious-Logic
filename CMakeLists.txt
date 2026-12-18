@@ -18,7 +18,7 @@ endif()
 
 juce_add_plugin(ViciousLogic
   PRODUCT_NAME "Vicious Logic"
-  COMPANY_NAME "ad0rkableg33k"
+  COMPANY_NAME "G33KY Dragon"
   PLUGIN_MANUFACTURER_CODE Ad0k
   PLUGIN_CODE Vlgc
   AU_MAIN_TYPE kAudioUnitType_Effect

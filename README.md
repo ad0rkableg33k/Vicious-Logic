@@ -9,7 +9,7 @@
 
 ## Install on the Mac
 Unzip, open Terminal, type `bash ` (with a space), drag install.command into the window, press Return.
-Restart Logic. Find it under Audio FX > Audio Units > ad0rkableg33k.
+Restart Logic. Find it under Audio FX > Audio Units > G33KY Dragon.
 
 ## Manual bouncer bypass (if copied by hand)
     xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/"Vicious Logic.component"
