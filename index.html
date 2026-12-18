@@ -9,7 +9,7 @@
 <meta property="og:description" content="Free Mac plugins for Logic Pro and other DAWs. An FX chain generator and a drum machine.">
 <meta property="og:image" content="https://ad0rkableg33k.github.io/Vicious-Logic/assets/social.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/png" href="assets/g33ky_favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 </head>
 <body>
 <header class="hero">
-  <img class="dragon" src="assets/g33ky.png" width="339" height="360" alt="G33KY Dragon logo: a pink dragon in glasses">
+  <img class="dragon" src="assets/g33ky.png" width="560" height="595" alt="G33KY Dragon logo: a pink dragon in glasses">
   <h1>Beats<span>by G33KY Dragon</span></h1>
   <p class="tag">Free plugins for Logic Pro and friends.</p>
 </header>
@@ -47,7 +47,16 @@
     <a class="btn" href="https://github.com/ad0rkableg33k/Vicious-Logic/releases/latest/download/ViciousLogic-mac.zip">Download both for Mac</a>
     <p class="small">One zip, one installer &middot; Audio Unit + VST3 &middot; Intel and Apple Silicon &middot; macOS 11 or newer &middot; Free</p>
     <p class="warn"><b>Early beta.</b> Not yet tested inside Logic Pro by a human. Save your project first and keep the volume low.</p>
-    <p class="small">Install steps are on each plugin's page.</p>
+    <h3>Install on Mac</h3>
+    <ol class="steps">
+      <li>Quit Logic Pro.</li>
+      <li>Download the zip above. Double-click it if it didn't unpack by itself.</li>
+      <li>Open <b>Terminal</b>. Press Command + Space, type Terminal, press Return.</li>
+      <li>Type <code>bash</code> and then a space. <b>Do not press Return yet.</b></li>
+      <li>Drag <code>install.command</code> from the unzipped folder into the Terminal window. Now press Return.</li>
+      <li>Open Logic. <b>Vicious Logic</b> is under Audio FX &rarr; Audio Units &rarr; G33KY Dragon. <b>Drumpster Logic</b> is a Software Instrument: AU Instruments &rarr; G33KY Dragon.</li>
+    </ol>
+    <p class="small">The installer copies both plugins into your user Library and removes the macOS download quarantine flag. They aren't notarized by Apple, so only continue if you trust where you got them.</p>
   </div>
 
   <h2>Next in the bin</h2>
