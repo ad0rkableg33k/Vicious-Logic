@@ -1,0 +1,46 @@
+/* ==========================================================
+   fx.css : Vicious Logic hero effects (logo blend, sound wave, sparks)
+   Loaded AFTER style.css. Behavior lives in fx.js.
+   Want to tweak the look? It's all in this file:
+     - logo edge fade       -> .logo.fx-logo  (the two percentages in the masks)
+     - sound wave stacking  -> .fx-wave
+     - sparks layer         -> .fx-sparks
+   Spark count, colors, speed and the beat timing are in fx.js.
+   ========================================================== */
+
+.hero { position: relative; }
+
+/* The new logo animation has a black background. "screen" blending makes the black
+   vanish into the page, and the masks fade its edges so no box shows. */
+.logo.fx-logo {
+  position: relative;
+  z-index: 1;
+  filter: none; /* the old drop-shadow would outline the black rectangle */
+  mix-blend-mode: screen;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 14%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 14%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+
+/* Sound wave: sits behind the logo. fx.js sets its size and position to line up with the logo. */
+.fx-wave {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Floating sparks: a full-screen layer above the page that never blocks clicks. */
+.fx-sparks {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
