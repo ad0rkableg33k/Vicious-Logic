@@ -2,7 +2,7 @@ name: Mac build
 on:
   push:
     branches: [main]
-    paths: [CMakeLists.txt, 'Source/**', assets/logo_plugin.png, install.command, .github/workflows/mac.yml]
+    paths: [CMakeLists.txt, 'Source/**', assets/logo_plugin.png, assets/drumpster_plugin.png, install.command, .github/workflows/mac.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,19 +17,21 @@ jobs:
         run: |
           OUT=build/ViciousLogic_artefacts/Release
           mkdir dist
+          D=build/ViciousDrums_artefacts/Release
           cp -R "$OUT/AU/Vicious Logic.component" "$OUT/VST3/Vicious Logic.vst3" dist/
-          codesign --force --deep -s - "dist/Vicious Logic.component"
-          codesign --force --deep -s - "dist/Vicious Logic.vst3"
+          cp -R "$D/AU/Drumpster Logic.component" "$D/VST3/Drumpster Logic.vst3" dist/
+          for f in dist/*.component dist/*.vst3; do codesign --force --deep -s - "$f"; done
           cp install.command dist/
           chmod +x dist/install.command
           ditto -c -k dist ViciousLogic-mac.zip
       - name: Validate AU
         run: |
           mkdir -p ~/Library/Audio/Plug-Ins/Components
-          cp -R "dist/Vicious Logic.component" ~/Library/Audio/Plug-Ins/Components/
+          cp -R dist/*.component ~/Library/Audio/Plug-Ins/Components/
           killall -9 AudioComponentRegistrar || true
           sleep 5
           auval -v aufx Vlgc Ad0k
+          auval -v aumu Vdrm Ad0k
       - uses: actions/upload-artifact@v4
         with:
           name: ViciousLogic-mac

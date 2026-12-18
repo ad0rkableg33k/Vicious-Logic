@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drumpster Logic</title>
+<meta name="description" content="A free drum machine plugin for Mac. Sixteen pads, a built-in step sequencer, a synthesized kit, and your own sounds. Audio Unit and VST3.">
+<meta property="og:title" content="Drumpster Logic">
+<meta property="og:description" content="Sixteen pads. A step sequencer. Trash-can drums. Audio Unit and VST3 for Mac.">
+<meta property="og:image" content="https://ad0rkableg33k.github.io/Vicious-Logic/assets/drumpster_social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/drumpster_favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="drumpster.css">
+</head>
+<body>
+<header class="hero">
+  <p class="crumb"><a href="index.html">&larr; G33KY Dragon plugins</a></p>
+  <img class="logo" src="assets/drumpster_dumpster.png" width="900" height="852" alt="Drumpster Logic: a dumpster with a dead-eyed ghost spray-painted on the side">
+  <p class="tag"><span>Sixteen pads. One step sequencer.</span><span>Dumpster-fire drums.</span></p>
+  <a class="button" href="https://github.com/ad0rkableg33k/Vicious-Logic/releases/latest/download/ViciousLogic-mac.zip">Download for Mac</a>
+  <p class="small">Audio Unit + VST3 &middot; Intel and Apple Silicon &middot; macOS 11 or newer &middot; Free &middot; Same zip as Vicious Logic</p>
+  <p class="warn"><b>Early beta.</b> Not yet tested inside Logic Pro by a human. Save your project first and keep the volume low.</p>
+</header>
+
+<div class="pads" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<main>
+  <section class="shot">
+    <img src="assets/drumpster_ui.png" width="1200" height="1000" alt="The Drumpster Logic window: sixteen drum pads, per-pad knobs, and a sixteen step sequencer">
+    <p class="small">The plugin window, captured from the Linux test build.</p>
+  </section>
+
+  <section>
+    <h2>What's in the bin</h2>
+    <ul class="cards">
+      <li><b>16 pads</b><span>Kick, punch kick, snare, rim, clap, hats, crash, three toms, cowbell, shaker, blip, clave, snap.</span></li>
+      <li><b>Synth kit</b><span>Every sound is generated inside the plugin. No sample packs, no licence worries.</span></li>
+      <li><b>Your own sounds</b><span>Load a WAV, AIFF, FLAC, OGG or MP3 onto any pad. Pitch it, shorten it, pan it.</span></li>
+      <li><b>Step sequencer</b><span>16 steps per pad. Click to cycle off, on, accent. Swing included.</span></li>
+      <li><b>Patterns</b><span>Four-on-the-floor, boom bap, trap, breakbeat, or roll the dice with Random.</span></li>
+      <li><b>Plays with Logic</b><span>Follows the host tempo while the transport runs. Notes C1 to D#2 play the pads from a keyboard.</span></li>
+      <li><b>Per-pad knobs</b><span>Volume, tune, decay and pan for every pad.</span></li>
+      <li><b>Hat choke</b><span>Closed hat cuts the open hat, like a real kit.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Install on Mac</h2>
+    <ol class="steps">
+      <li>Quit Logic Pro.</li>
+      <li>Download the zip above. Double-click it if it didn't unpack by itself.</li>
+      <li>Open <b>Terminal</b>. Press Command + Space, type Terminal, press Return.</li>
+      <li>Type <code>bash</code> and then a space. <b>Do not press Return yet.</b></li>
+      <li>Drag <code>install.command</code> from the unzipped folder into the Terminal window. Now press Return.</li>
+      <li>Open Logic. Make a <b>Software Instrument</b> track. Click the instrument slot and choose <b>AU Instruments &rarr; G33KY Dragon &rarr; Drumpster Logic</b>.</li>
+    </ol>
+    <p class="small">The installer also installs Vicious Logic, the FX plugin. It copies both into your user Library and removes the macOS download quarantine flag. They aren't notarized by Apple, so only continue if you trust where you got them.</p>
+  </section>
+
+  <section>
+    <h2>Make a beat</h2>
+    <div class="feat">
+      <ol class="steps">
+        <li>Click a pad to hear it and select it.</li>
+        <li>Click steps along the bottom to build its pattern. Do that for each pad.</li>
+        <li>Hit play in Logic. In the standalone app, press <b>RUN</b>.</li>
+        <li>Or pick a preset from <b>PATTERNS</b> and wreck it from there.</li>
+        <li>Want your own snare? Select the pad, hit <b>Load sound</b>, pick a file.</li>
+      </ol>
+      <img src="assets/drumpster_badge.png" width="420" height="496" alt="Ghost badge reading Drumpster Logic">
+    </div>
+    <p class="small">Free drum hits and one-shots to load are easy to find. Check the licence of whatever you download before you use it in a release.</p>
+  </section>
+
+  <section>
+    <h2>Broken?</h2>
+    <p>Screenshot the error. Note your macOS and Logic versions. Then <a href="https://github.com/ad0rkableg33k/Vicious-Logic/issues">open an issue</a> and tell us what happened.</p>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/drumpster_ghost.png" width="512" height="512" alt="">
+  <p>Made by G33KY Dragon &middot; <a href="index.html">Vicious Logic (FX chains)</a></p>
+</footer>
+</body>
+</html>
