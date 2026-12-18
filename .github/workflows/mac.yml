@@ -2,7 +2,7 @@ name: Mac build
 on:
   push:
     branches: [main]
-    paths: [CMakeLists.txt, 'Source/**', install.command, .github/workflows/mac.yml]
+    paths: [CMakeLists.txt, 'Source/**', assets/logo_plugin.png, install.command, .github/workflows/mac.yml]
   workflow_dispatch:
 permissions:
   contents: write

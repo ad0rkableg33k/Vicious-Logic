@@ -4,58 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vicious Logic</title>
-<meta name="description" content="A random FX chain generator plugin for Mac. Press a button, summon a chain.">
+<meta name="description" content="A free FX chain generator plugin for Mac. Press a button, get a chain. Lock what you love, reroll what you hate.">
+<meta property="og:title" content="Vicious Logic">
+<meta property="og:description" content="Press a button. Summon an FX chain. Audio Unit and VST3 for Mac.">
+<meta property="og:image" content="https://ad0rkableg33k.github.io/Vicious-Logic/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <p class="stars">✦ ☠ ✦</p>
-  <h1>Vicious Logic</h1>
-  <p class="tag">Press a button. Summon an effects chain. Blame the ghost.</p>
+<header class="hero">
+  <img class="logo" src="assets/logo.png" width="1600" height="594" alt="Vicious Logic">
+  <p class="tag">Press a button. Summon an FX chain. Blame the ghost.</p>
   <a class="button" href="https://github.com/ad0rkableg33k/Vicious-Logic/releases/latest/download/ViciousLogic-mac.zip">Download for Mac</a>
-  <p class="small">Audio Unit + VST3 · Intel and Apple Silicon · macOS 11 or newer</p>
-  <p class="warn">Early beta. Not yet tested inside Logic Pro by a human. Save your project first and start with the volume low.</p>
+  <p class="small">Audio Unit + VST3 &middot; Intel and Apple Silicon &middot; macOS 11 or newer &middot; Free</p>
+  <p class="warn"><b>Early beta.</b> Not yet tested inside Logic Pro by a human. Save your project first and keep the volume low.</p>
 </header>
+
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
 <main>
-  <section>
-    <img src="assets/plugin.png" width="1520" height="1040" alt="The Vicious Logic window: eight effect panels with two knobs each, a source menu, and Generate, Save and Load buttons">
-    <p class="small">The plugin window (captured from the Linux test build).</p>
+  <section class="shot">
+    <img src="assets/plugin.png" width="1520" height="1184" alt="The Vicious Logic window: eight effect panels with two knobs each, a source menu, and Generate, Save and Load buttons">
+    <p class="small">The plugin window, captured from the Linux test build.</p>
   </section>
+
   <section>
-    <h2>Features</h2>
-    <ul>
-      <li><b>Generate</b> rolls a whole chain for vocals, drums, bass, keys or a whole mix.</li>
-      <li><b>Lock</b> the effects you love. <b>Reroll</b> the ones you don't.</li>
-      <li><b>Eight effects:</b> EQ, compressor, saturation, chorus, phaser, delay, reverb, limiter.</li>
-      <li><b>Two knobs each</b>, so you can tweak without a manual.</li>
-      <li><b>Save and load</b> your own presets.</li>
+    <h2>What it does</h2>
+    <ul class="cards">
+      <li><b>Generate</b><span>One click rolls a full chain for vocals, drums, bass, keys or a whole mix.</span></li>
+      <li><b>Lock</b><span>Found an effect you love? Lock it. It survives every reroll.</span></li>
+      <li><b>Reroll</b><span>Hate one effect? Reroll just that one. The rest stay put.</span></li>
+      <li><b>8 effects</b><span>EQ, compressor, saturation, chorus, phaser, delay, reverb, limiter.</span></li>
+      <li><b>2 knobs each</b><span>Tweak without reading a manual. Nobody reads the manual.</span></li>
+      <li><b>Presets</b><span>Save your chains. Load them back later.</span></li>
     </ul>
   </section>
+
   <section>
-    <h2>Install</h2>
-    <ol>
+    <h2>Install on Mac</h2>
+    <ol class="steps">
       <li>Quit Logic Pro.</li>
-      <li>Download the zip. Double-click it if it didn't unpack by itself.</li>
-      <li>Open <b>Terminal</b> (press Command + Space, type Terminal, press Return).</li>
-      <li>Type <code>bash</code> and then a space. Do not press Return yet.</li>
-      <li>Drag <code>install.command</code> from the unzipped folder into the Terminal window. Press Return.</li>
-      <li>Open Logic. On a track, choose <b>Audio FX → Audio Units → ad0rkableg33k → Vicious Logic</b>.</li>
+      <li>Download the zip above. Double-click it if it didn't unpack by itself.</li>
+      <li>Open <b>Terminal</b>. Press Command + Space, type Terminal, press Return.</li>
+      <li>Type <code>bash</code> and then a space. <b>Do not press Return yet.</b></li>
+      <li>Drag <code>install.command</code> from the unzipped folder into the Terminal window. Now press Return.</li>
+      <li>Open Logic. On a track, choose <b>Audio FX &rarr; Audio Units &rarr; ad0rkableg33k &rarr; Vicious Logic</b>.</li>
     </ol>
-    <p class="small">The installer copies the plugin into your user Library and removes the macOS download quarantine flag from it. The plugin is not notarized by Apple. Only continue if you trust where you got it.</p>
+    <p class="small">The installer copies the plugin into your user Library and removes the macOS download quarantine flag. The plugin isn't notarized by Apple, so only continue if you trust where you got it.</p>
   </section>
+
   <section>
     <h2>Use it</h2>
-    <ol>
+    <ol class="steps">
       <li>Pick what you're processing from the menu.</li>
       <li>Hit <b>Generate</b> and play your audio.</li>
       <li>Lock, reroll and twist until it stops being wrong.</li>
     </ol>
   </section>
+
   <section>
     <h2>Broken?</h2>
-    <p>Screenshot the error, note your macOS and Logic versions, and <a href="https://github.com/ad0rkableg33k/Vicious-Logic/issues">open an issue</a>.</p>
+    <p>Screenshot the error. Note your macOS and Logic versions. Then <a href="https://github.com/ad0rkableg33k/Vicious-Logic/issues">open an issue</a> and tell us what happened.</p>
   </section>
 </main>
-<footer><p>Made by ad0rkableg33k. Not affiliated with Apple. Logic Pro is a trademark of Apple Inc.</p></footer>
+
+<footer>
+  <p>Made by ad0rkableg33k. Not affiliated with Apple. Logic Pro is a trademark of Apple Inc.</p>
+</footer>
 </body>
 </html>

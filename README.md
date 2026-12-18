@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" width="600" alt="Vicious Logic"></p>
+
 # Vicious Logic v0.1
 
 ## Get the Mac build

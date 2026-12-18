@@ -1,6 +1,7 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <juce_dsp/juce_dsp.h>
 #include "Chain.h"
+#include <BinaryData.h>
 
 using APVTS = juce::AudioProcessorValueTreeState;
 using namespace chain;
@@ -224,11 +225,24 @@ class ViciousEditor : public juce::AudioProcessorEditor
 public:
     explicit ViciousEditor (ViciousProcessor& p) : AudioProcessorEditor (p), proc (p)
     {
+        logo = juce::ImageCache::getFromMemory (BinaryData::logo_plugin_png, BinaryData::logo_plugin_pngSize);
         look.setColourScheme (juce::LookAndFeel_V4::getMidnightColourScheme());
-        look.setColour (juce::Slider::rotarySliderFillColourId, juce::Colour (0xff8b1e3f));
-        look.setColour (juce::Slider::thumbColourId, juce::Colour (0xffe8e0d0));
-        look.setColour (juce::ToggleButton::tickColourId, juce::Colour (0xffe8e0d0));
+        look.setColour (juce::Slider::rotarySliderFillColourId, red);
+        look.setColour (juce::Slider::rotarySliderOutlineColourId, juce::Colour (0xff2a1418));
+        look.setColour (juce::Slider::thumbColourId, silver);
+        look.setColour (juce::ToggleButton::tickColourId, red);
+        look.setColour (juce::ToggleButton::tickDisabledColourId, silver);
+        look.setColour (juce::ToggleButton::textColourId, silver);
+        look.setColour (juce::Label::textColourId, silver);
+        look.setColour (juce::TextButton::buttonColourId, juce::Colour (0xff1c0e12));
+        look.setColour (juce::TextButton::textColourOffId, silver);
+        look.setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff1c0e12));
+        look.setColour (juce::ComboBox::outlineColourId, juce::Colour (0xff4a121a));
+        look.setColour (juce::ComboBox::textColourId, silver);
+        look.setColour (juce::ComboBox::arrowColourId, red);
         setLookAndFeel (&look);
+        generate.setColour (juce::TextButton::buttonColourId, red);
+        generate.setColour (juce::TextButton::textColourOffId, juce::Colours::white);
 
         for (int i = 0; i < numSources; ++i) source.addItem (sources[i], i + 1);
         sourceLink = std::make_unique<APVTS::ComboBoxAttachment> (proc.state, "source", source);
@@ -259,26 +273,28 @@ public:
             s.reroll.onClick = [this, i] { if (! proc.locked (i)) proc.roll (i); };
             addAndMakeVisible (s.on); addAndMakeVisible (s.lock); addAndMakeVisible (s.reroll);
         }
-        setSize (760, 520);
+        setSize (760, 592);
     }
     ~ViciousEditor() override { setLookAndFeel (nullptr); }
 
     void paint (juce::Graphics& g) override
     {
-        g.fillAll (juce::Colour (0xff100d12));
-        g.setColour (juce::Colour (0xffe8e0d0));
-        g.setFont (juce::FontOptions (26.0f, juce::Font::bold));
-        g.drawText ("VICIOUS LOGIC", 16, 10, 300, 36, juce::Justification::centredLeft);
-        g.setColour (juce::Colour (0xff3a2a40));
+        g.setGradientFill (juce::ColourGradient (juce::Colour (0xff1a0a0f), 0.0f, 0.0f, juce::Colour (0xff070405), 0.0f, (float) getHeight(), false));
+        g.fillAll();
+        if (logo.isValid())
+            g.drawImage (logo, juce::Rectangle<float> (10.0f, 6.0f, 306.0f, 112.0f), juce::RectanglePlacement::centred);
+        g.setColour (red.withAlpha (0.6f));
+        g.fillRect (12.0f, 122.0f, (float) getWidth() - 24.0f, 1.5f);
+        g.setColour (juce::Colour (0xff4a121a));
         for (int i = 0; i < numFx; ++i) g.drawRoundedRectangle (cell (i).toFloat(), 8.0f, 1.0f);
     }
 
     void resized() override
     {
-        source.setBounds (290, 14, 130, 28);
-        generate.setBounds (430, 14, 120, 28);
-        save.setBounds (560, 14, 90, 28);
-        open.setBounds (660, 14, 84, 28);
+        source.setBounds (330, 20, 170, 34);
+        generate.setBounds (510, 20, 234, 34);
+        save.setBounds (330, 68, 205, 34);
+        open.setBounds (545, 68, 199, 34);
         for (int i = 0; i < numFx; ++i)
         {
             auto r = cell (i).reduced (8);
@@ -298,7 +314,7 @@ public:
     }
 
 private:
-    juce::Rectangle<int> cell (int i) const { return { 12 + (i % 4) * 186, 58 + (i / 4) * 228, 178, 220 }; }
+    juce::Rectangle<int> cell (int i) const { return { 12 + (i % 4) * 186, 130 + (i / 4) * 228, 178, 220 }; }
 
     void choose (bool saving)
     {
@@ -336,6 +352,8 @@ private:
     };
 
     ViciousProcessor& proc;
+    const juce::Colour red { 0xffc3101e }, silver { 0xffd8dade };
+    juce::Image logo;
     juce::LookAndFeel_V4 look;
     juce::ComboBox source;
     juce::TextButton generate { "GENERATE" }, save { "Save" }, open { "Load" };
