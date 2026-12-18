@@ -40,3 +40,5 @@ a{color:var(--g2)}
 footer{text-align:center;padding-bottom:50px;font-size:.9rem;opacity:.85}
 footer img{width:84px;height:auto;display:block;margin:0 auto 8px}
 @media(max-width:560px){.feat{grid-template-columns:1fr}.feat img{max-width:130px;margin:0 auto}.pads{gap:3px}.pads i{height:24px}}
+
+.logo.fire{max-width:400px;filter:drop-shadow(0 0 30px rgba(57,255,20,.3))}
