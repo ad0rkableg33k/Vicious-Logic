@@ -28,8 +28,9 @@
 
 <main>
   <section class="shot">
-    <img src="assets/plugin.png" width="1520" height="1184" alt="The Vicious Logic window: eight effect panels with two knobs each, a source menu, and Generate, Save and Load buttons">
-    <p class="small">The plugin window, captured from the Linux test build.</p>
+    <img src="assets/plugin.png" width="1520" height="1184" alt="The Vicious Logic window: eight effect panels with two knobs each, a source menu, and Generate, Listen, Save and Load buttons">
+    <img src="assets/plugin_master.png" width="1200" height="992" alt="The Master tab: multiband squeeze, tone, stereo width, loudness target and a LUFS readout">
+    <p class="small">FX Chain tab and Master tab, captured from the Linux test build.</p>
   </section>
 
   <section>
@@ -41,6 +42,9 @@
       <li><b>8 effects</b><span>EQ, compressor, saturation, chorus, phaser, delay, reverb, limiter.</span></li>
       <li><b>2 knobs each</b><span>Tweak without reading a manual. Nobody reads the manual.</span></li>
       <li><b>Presets</b><span>Save your chains. Load them back later.</span></li>
+      <li><b>Listen</b><span>Hit Listen, play your track. It measures the tone and builds a chain to fix it. Locked effects stay put.</span></li>
+      <li><b>Master tab</b><span>Three-band squeeze, tone, stereo width, and a lookahead limiter with a loudness target. Listen can set it for you.</span></li>
+      <li><b>Auto loudness</b><span>Aims for a target like -14 LUFS without clipping past the -1 dB ceiling.</span></li>
     </ul>
   </section>
 
@@ -61,9 +65,11 @@
     <h2>Use it</h2>
     <ol class="steps">
       <li>Pick what you're processing from the menu.</li>
-      <li>Hit <b>Generate</b> and play your audio.</li>
+      <li>Hit <b>Generate</b> and play your audio. Or hit <b>Listen</b> and let it hear the track first.</li>
       <li>Lock, reroll and twist until it stops being wrong.</li>
+      <li>On the <b>Master</b> tab, hit Listen again for a master, or set the loudness knob yourself.</li>
     </ol>
+    <p class="small">Honest limits: it's rules and measurement, not magic. Listen needs audio playing and ignores anything quieter than -55 dBFS. The LUFS readout is an estimate, not a certified meter. True peak can sit a hair under the ceiling, not exactly on it. Master it with your ears too.</p>
   </section>
 
   <section>
