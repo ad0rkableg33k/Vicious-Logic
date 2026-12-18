@@ -11,7 +11,9 @@ body{margin:0;color:var(--silver);font:18px/1.6 Barlow,"Helvetica Neue",Arial,sa
 .hero,main,footer{max-width:860px;margin:0 auto;padding:0 18px}
 .hero{text-align:center;padding-top:28px}
 .logo{display:block;width:100%;max-width:820px;height:auto;margin:0 auto;filter:drop-shadow(0 0 30px rgba(195,16,30,.45))}
-.tag{font-family:"Permanent Marker",Impact,sans-serif;font-size:clamp(1.15rem,4.2vw,1.7rem);margin:4px 0 22px;color:var(--silver);letter-spacing:.02em}
+.tag{font-family:"Permanent Marker",Impact,sans-serif;font-size:clamp(.9rem,3.7vw,1.7rem);line-height:1.35;margin:4px 0 22px;color:var(--silver);letter-spacing:.02em}
+.tag span{display:block;white-space:nowrap}
+.tag span+span{color:var(--hot)}
 .button{position:relative;display:inline-block;font-family:"Permanent Marker",Impact,sans-serif;font-size:1.6rem;letter-spacing:.04em;color:#fff;text-decoration:none;background:linear-gradient(180deg,#e0212f,#a00c18);padding:14px 40px 16px;border:2px solid #fff;transform:rotate(-2deg);box-shadow:0 0 0 3px var(--black),0 0 28px rgba(255,42,58,.55);transition:transform .15s,box-shadow .15s}
 .button:hover,.button:focus-visible{transform:rotate(0) scale(1.04);box-shadow:0 0 0 3px var(--black),0 0 40px rgba(255,42,58,.9)}
 .button:focus-visible{outline:3px solid #fff;outline-offset:6px}
