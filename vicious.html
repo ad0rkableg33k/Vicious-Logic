@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vicious Logic</title>
+<meta name="description" content="A free FX chain generator plugin for Mac. Press a button, get a chain. Lock what you love, reroll what you hate.">
+<meta property="og:title" content="Vicious Logic">
+<meta property="og:description" content="Press a button. Summon an FX chain. Audio Unit and VST3 for Mac.">
+<meta property="og:image" content="https://ad0rkableg33k.github.io/g33ky-beats/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<header class="hero">
+  <p class="crumb"><a href="index.html">&larr; Beats by G33KY Dragon</a></p>
+  <img class="logo fx-logo" src="assets/logo.webp" width="720" height="298" alt="Vicious Logic">
+  <p class="tag"><span>Press a button. Summon an FX chain.</span><span>Blame the ghost.</span></p>
+  <a class="button" href="https://github.com/ad0rkableg33k/g33ky-beats/releases/latest/download/ViciousLogic-mac.zip">Download for Mac</a>
+  <p class="small">Audio Unit + VST3 &middot; Intel and Apple Silicon &middot; macOS 11 or newer &middot; Free</p>
+  <p class="warn"><b>Early beta.</b> Not yet tested inside Logic Pro by a human. Save your project first and keep the volume low.</p>
+</header>
+
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<main>
+  <section class="shot">
+    <img src="assets/plugin.png" width="1520" height="1184" alt="The Vicious Logic window: eight effect panels with two knobs each, a source menu, and Generate, Listen, Save and Load buttons">
+    <img src="assets/plugin_master.png" width="1200" height="992" alt="The Master tab: multiband squeeze, tone, stereo width, loudness target and a LUFS readout">
+    <p class="small">FX Chain tab and Master tab, captured from the Linux test build.</p>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <ul class="cards">
+      <li><b>Generate</b><span>One click rolls a full chain for vocals, drums, bass, keys or a whole mix.</span></li>
+      <li><b>Lock</b><span>Found an effect you love? Lock it. It survives every reroll.</span></li>
+      <li><b>Reroll</b><span>Hate one effect? Reroll just that one. The rest stay put.</span></li>
+      <li><b>8 effects</b><span>EQ, compressor, saturation, chorus, phaser, delay, reverb, limiter.</span></li>
+      <li><b>2 knobs each</b><span>Tweak without reading a manual. Nobody reads the manual.</span></li>
+      <li><b>Presets</b><span>Save your chains. Load them back later.</span></li>
+      <li><b>Listen</b><span>Hit Listen, play your track. It measures the tone and builds a chain to fix it. Locked effects stay put.</span></li>
+      <li><b>Master tab</b><span>Three-band squeeze, tone, stereo width, and a lookahead limiter with a loudness target. Listen can set it for you.</span></li>
+      <li><b>Auto loudness</b><span>Aims for a target like -14 LUFS without clipping past the -1 dB ceiling.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Install on Mac</h2>
+    <ol class="steps">
+      <li>Quit Logic Pro.</li>
+      <li>Download the zip above. Double-click it if it didn't unpack by itself.</li>
+      <li>Open <b>Terminal</b>. Press Command + Space, type Terminal, press Return.</li>
+      <li>Type <code>bash</code> and then a space. <b>Do not press Return yet.</b></li>
+      <li>Drag <code>install.command</code> from the unzipped folder into the Terminal window. Now press Return.</li>
+      <li>Open Logic. On a track, choose <b>Audio FX &rarr; Audio Units &rarr; G33KY Dragon &rarr; Vicious Logic</b>.</li>
+    </ol>
+    <p class="small">The installer copies the plugin into your user Library and removes the macOS download quarantine flag. The plugin isn't notarized by Apple, so only continue if you trust where you got it.</p>
+  </section>
+
+  <section>
+    <h2>Use it</h2>
+    <ol class="steps">
+      <li>Pick what you're processing from the menu.</li>
+      <li>Hit <b>Generate</b> and play your audio. Or hit <b>Listen</b> and let it hear the track first.</li>
+      <li>Lock, reroll and twist until it stops being wrong.</li>
+      <li>On the <b>Master</b> tab, hit Listen again for a master, or set the loudness knob yourself.</li>
+    </ol>
+    <p class="small">Honest limits: it's rules and measurement, not magic. Listen needs audio playing and ignores anything quieter than -55 dBFS. The LUFS readout is an estimate, not a certified meter. True peak can sit a hair under the ceiling, not exactly on it. Master it with your ears too.</p>
+  </section>
+
+  <section>
+    <h2>Also in the zip</h2>
+    <p><a href="drumpster.html"><b>Drumpster Logic</b></a> is a drum machine: 16 pads, a step sequencer, a synth kit and room for your own sounds. The same installer puts it in Logic too.</p>
+  </section>
+
+  <section>
+    <h2>Broken?</h2>
+    <p>Screenshot the error. Note your macOS and Logic versions. Then <a href="https://github.com/ad0rkableg33k/g33ky-beats/issues">open an issue</a> and tell us what happened.</p>
+  </section>
+</main>
+
+<footer>
+  <img class="dragon" src="assets/g33ky.png" width="560" height="595" alt="G33KY Dragon logo: a pink dragon in glasses">
+  <p>Made by G33KY Dragon. Not affiliated with Apple. Logic Pro is a trademark of Apple Inc.</p>
+</footer>
+<script src="fx.js" defer></script>
+</body>
+</html>

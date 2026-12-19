@@ -16,12 +16,12 @@ body{margin:0;color:var(--silver);font:18px/1.6 Barlow,"Helvetica Neue",Arial,sa
 .button:focus-visible{outline:3px solid #fff;outline-offset:6px}
 .small{font-size:.85rem;opacity:.7;margin:10px 0}
 .warn{display:inline-block;max-width:560px;margin:10px auto 0;padding:8px 14px;border:1px dashed var(--g);background:rgba(20,70,10,.35);font-size:.95rem}
-.pads{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-width:860px;margin:30px auto 6px;padding:0 18px}
-.pads i{aspect-ratio:1;border:1px solid var(--edge);border-radius:6px;background:#0d170d;animation:hit 2.4s infinite}
+.pads{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;max-width:860px;margin:28px auto 6px;padding:0 18px}
+.pads i{height:34px;border:1px solid var(--edge);border-radius:5px;background:#0d170d;animation:hit 2.4s infinite}
 .pads i:nth-child(4n+1){animation-delay:0s}.pads i:nth-child(4n+2){animation-delay:.6s}.pads i:nth-child(4n+3){animation-delay:1.2s}.pads i:nth-child(4n){animation-delay:1.8s}
 .pads i:nth-child(3n){animation-duration:3.1s}
 @keyframes hit{0%,12%{background:var(--g);box-shadow:0 0 14px var(--g)}30%,100%{background:#0d170d;box-shadow:none}}
-@media (prefers-reduced-motion:reduce){.pads i{animation:none}.button{transition:none}}
+@media (prefers-reduced-motion:reduce){.pads i{animation:none}.pads i:nth-child(4n+1){background:var(--dark);border-color:var(--g)}.pads i:nth-child(8n+4){background:#1a3a12}.button{transition:none}}
 main{padding-top:18px}
 section{position:relative;margin:0 0 34px;padding:26px 24px 20px;background:var(--panel);border:1px solid var(--edge);border-top:4px solid var(--g);box-shadow:0 10px 40px rgba(0,0,0,.6)}
 h2{font-family:"Permanent Marker",Impact,sans-serif;font-weight:400;font-size:clamp(1.7rem,6vw,2.3rem);margin:0 0 14px;color:var(--g);text-shadow:0 0 14px rgba(57,255,20,.45)}
@@ -39,4 +39,6 @@ a{color:var(--g2)}
 .bigdump{display:block;max-width:420px;width:70%;margin:0 auto 0;filter:drop-shadow(0 0 20px rgba(57,255,20,.25))}
 footer{text-align:center;padding-bottom:50px;font-size:.9rem;opacity:.85}
 footer img{width:84px;height:auto;display:block;margin:0 auto 8px}
-@media(max-width:560px){.feat{grid-template-columns:1fr}.feat img{max-width:130px;margin:0 auto}.pads{grid-template-columns:repeat(8,1fr);gap:4px}}
+@media(max-width:560px){.feat{grid-template-columns:1fr}.feat img{max-width:130px;margin:0 auto}.pads{gap:3px}.pads i{height:24px}}
+
+.logo.fire{max-width:400px;filter:drop-shadow(0 0 30px rgba(57,255,20,.3))}
